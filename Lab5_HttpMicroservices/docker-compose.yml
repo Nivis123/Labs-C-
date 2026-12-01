@@ -1,0 +1,86 @@
+services:
+  history-service:
+    build:
+      context: .
+      dockerfile: MasterProgulov.HistoryService/Dockerfile
+    container_name: lab5_history_service
+    ports:
+      - "5100:8080"
+
+  teacher-calculus:
+    build:
+      context: .
+      dockerfile: MasterProgulov.TeacherService/Dockerfile
+    container_name: lab5_teacher_calculus
+    environment:
+      Teacher__Subject: Calculus
+      Teacher__HistoryServiceUrl: http://history-service:8080
+    ports:
+      - "5101:8080"
+    depends_on:
+      - history-service
+
+  teacher-linear-algebra:
+    build:
+      context: .
+      dockerfile: MasterProgulov.TeacherService/Dockerfile
+    container_name: lab5_teacher_linear_algebra
+    environment:
+      Teacher__Subject: LinearAlgebra
+      Teacher__HistoryServiceUrl: http://history-service:8080
+    ports:
+      - "5102:8080"
+    depends_on:
+      - history-service
+
+  teacher-discrete-math:
+    build:
+      context: .
+      dockerfile: MasterProgulov.TeacherService/Dockerfile
+    container_name: lab5_teacher_discrete_math
+    environment:
+      Teacher__Subject: DiscreteMath
+      Teacher__HistoryServiceUrl: http://history-service:8080
+    ports:
+      - "5103:8080"
+    depends_on:
+      - history-service
+
+  teacher-programming:
+    build:
+      context: .
+      dockerfile: MasterProgulov.TeacherService/Dockerfile
+    container_name: lab5_teacher_programming
+    environment:
+      Teacher__Subject: Programming
+      Teacher__HistoryServiceUrl: http://history-service:8080
+    ports:
+      - "5104:8080"
+    depends_on:
+      - history-service
+
+  teacher-physics:
+    build:
+      context: .
+      dockerfile: MasterProgulov.TeacherService/Dockerfile
+    container_name: lab5_teacher_physics
+    environment:
+      Teacher__Subject: Physics
+      Teacher__HistoryServiceUrl: http://history-service:8080
+    ports:
+      - "5105:8080"
+    depends_on:
+      - history-service
+
+  teacher-english:
+    build:
+      context: .
+      dockerfile: MasterProgulov.TeacherService/Dockerfile
+    container_name: lab5_teacher_english
+    environment:
+      Teacher__Subject: English
+      Teacher__HistoryServiceUrl: http://history-service:8080
+    ports:
+      - "5106:8080"
+    depends_on:
+      - history-service

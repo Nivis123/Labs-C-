@@ -1,0 +1,132 @@
+services:
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    container_name: lab6_rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+
+  history-service:
+    build:
+      context: .
+      dockerfile: MasterProgulov.HistoryService/Dockerfile
+    container_name: lab6_history_service
+    environment:
+      RabbitMq__HostName: rabbitmq
+      HistoryService__WaitTimeoutSeconds: 30
+      HistoryService__SimulatedConsumerDelayMs: 0
+    ports:
+      - "5200:8080"
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+
+  teacher-calculus:
+    build:
+      context: .
+      dockerfile: MasterProgulov.TeacherService/Dockerfile
+    container_name: lab6_teacher_calculus
+    environment:
+      Teacher__Subject: Calculus
+      Teacher__HistoryServiceUrl: http://history-service:8080
+      RabbitMq__HostName: rabbitmq
+    ports:
+      - "5201:8080"
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      history-service:
+        condition: service_started
+
+  teacher-linear-algebra:
+    build:
+      context: .
+      dockerfile: MasterProgulov.TeacherService/Dockerfile
+    container_name: lab6_teacher_linear_algebra
+    environment:
+      Teacher__Subject: LinearAlgebra
+      Teacher__HistoryServiceUrl: http://history-service:8080
+      RabbitMq__HostName: rabbitmq
+    ports:
+      - "5202:8080"
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      history-service:
+        condition: service_started
+
+  teacher-discrete-math:
+    build:
+      context: .
+      dockerfile: MasterProgulov.TeacherService/Dockerfile
+    container_name: lab6_teacher_discrete_math
+    environment:
+      Teacher__Subject: DiscreteMath
+      Teacher__HistoryServiceUrl: http://history-service:8080
+      RabbitMq__HostName: rabbitmq
+    ports:
+      - "5203:8080"
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      history-service:
+        condition: service_started
+
+  teacher-programming:
+    build:
+      context: .
+      dockerfile: MasterProgulov.TeacherService/Dockerfile
+    container_name: lab6_teacher_programming
+    environment:
+      Teacher__Subject: Programming
+      Teacher__HistoryServiceUrl: http://history-service:8080
+      RabbitMq__HostName: rabbitmq
+    ports:
+      - "5204:8080"
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      history-service:
+        condition: service_started
+
+  teacher-physics:
+    build:
+      context: .
+      dockerfile: MasterProgulov.TeacherService/Dockerfile
+    container_name: lab6_teacher_physics
+    environment:
+      Teacher__Subject: Physics
+      Teacher__HistoryServiceUrl: http://history-service:8080
+      RabbitMq__HostName: rabbitmq
+    ports:
+      - "5205:8080"
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      history-service:
+        condition: service_started
+
+  teacher-english:
+    build:
+      context: .
+      dockerfile: MasterProgulov.TeacherService/Dockerfile
+    container_name: lab6_teacher_english
+    environment:
+      Teacher__Subject: English
+      Teacher__HistoryServiceUrl: http://history-service:8080
+      RabbitMq__HostName: rabbitmq
+    ports:
+      - "5206:8080"
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      history-service:
+        condition: service_started
