@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MasterProgulov.Contracts\MasterProgulov.Contracts.csproj" />
+    <ProjectReference Include="..\MasterProgulov.Core\MasterProgulov.Core.csproj" />
+    <ProjectReference Include="..\MasterProgulov.Messaging\MasterProgulov.Messaging.csproj" />
+  </ItemGroup>
+</Project>
